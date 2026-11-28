@@ -1,0 +1,9 @@
+Lancer le back end :
+```
+./mvnw spring-boot:run
+```
+
+Lancer le front-end:
+```
+ng serve --open
+```

@@ -1,0 +1,65 @@
+<main class="app-shell">
+  <aside class="sidebar">
+    <div class="brand" aria-label="CobolWave">
+      <img class="brand-logo" src="/mon_logo.png" alt="">
+      <span class="brand-name">Cobol<span>Wave</span></span>
+    </div>
+    <div class="sidebar-copy">
+      <p class="eyebrow">OUTIL AUDIO</p>
+      <h1>Découpe ton son.</h1>
+      <p>Choisis un fichier WAV et conserve uniquement le passage que tu veux écouter.</p>
+    </div>
+    <p class="sidebar-footer">WAV · PCM · 16 bits</p>
+  </aside>
+
+  <section class="main-content">
+    <header class="page-header">
+      <p class="eyebrow">NOUVEL EXTRAIT</p>
+      <h2>Créer un extrait WAV</h2>
+      <p>Indique le début et la fin de la partie à conserver.</p>
+    </header>
+
+    <form class="cut-form">
+      <label class="file-field">
+        <span>Fichier audio</span>
+        <input type="file" accept="audio/wav" (change)="onFileSelected($event)">
+      </label>
+
+      <div class="time-fields">
+        <label>
+          <span>Début en secondes</span>
+          <input type="number" placeholder="0" [formField]="cutTimesForm.startSeconds">
+        </label>
+
+        <label>
+          <span>Fin en secondes</span>
+          <input type="number" placeholder="0" [formField]="cutTimesForm.endSeconds">
+        </label>
+      </div>
+
+      <button class="primary-button" type="button" (click)="cutAudio()" [disabled]="isCutting()">
+        @if (isCutting()) {
+          <span class="spinner" aria-hidden="true"></span>
+          Découpage en cours...
+        } @else {
+          Découper le WAV
+        }
+      </button>
+    </form>
+
+    <section class="waveform-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">RÉSULTAT</p>
+          <h2>Aperçu audio</h2>
+        </div>
+        @if (outputUrl(); as url) {
+          <a class="download-link" [href]="url" download="output.wav">Télécharger</a>
+        }
+      </div>
+
+      <div #waveform class="waveform"></div>
+      <button class="secondary-button" type="button" (click)="togglePlayback()">Lire / Pause</button>
+    </section>
+  </section>
+</main>
