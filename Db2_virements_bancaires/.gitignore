@@ -1,0 +1,7 @@
+.env
+.DS_Store
+gixsql.log
+test_db2
+test_db2-prep.cbl
+src/banque
+src/banque-prep.cbl
